@@ -1,0 +1,46 @@
+{
+  "name": "@tripo-growth-lab/print-mesh-check",
+  "version": "1.0.0",
+  "description": "Check binary and ASCII STL files for open boundaries, duplicate faces, non-manifold edges, bad winding and point contacts before slicing.",
+  "keywords": [
+    "stl",
+    "3d-printing",
+    "mesh",
+    "manifold",
+    "watertight"
+  ],
+  "license": "MIT",
+  "author": "Tripo Growth Lab",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": "./src/index.js",
+  "bin": {
+    "print-mesh-check": "./bin/cli.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "LICENSE",
+    "README.md",
+    "i18n",
+    "fixtures"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TripoGrowthLab/3d-asset-checks.git",
+    "directory": "packages/print-mesh-check"
+  },
+  "bugs": {
+    "url": "https://github.com/TripoGrowthLab/3d-asset-checks/issues"
+  },
+  "homepage": "https://github.com/TripoGrowthLab/3d-asset-checks/tree/main/packages/print-mesh-check",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

@@ -10,3 +10,9 @@ node_modules/
 /build/
 /dist/
 /out/
+
+**/build/
+**/dist/
+.pytest_cache/
+*.tgz
+.venv-*/

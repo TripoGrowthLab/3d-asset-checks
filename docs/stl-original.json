@@ -1,0 +1,32 @@
+{
+  "demo": false,
+  "ok": true,
+  "format": "binary",
+  "triangles": 31234,
+  "vertices": 15609,
+  "uniqueNondegenerateTriangles": 31234,
+  "boundaryEdges": 0,
+  "nonManifoldEdges": 0,
+  "pointContacts": 0,
+  "windingConflicts": 0,
+  "duplicates": 0,
+  "degenerates": 0,
+  "components": 1,
+  "closed": true,
+  "oriented": true,
+  "units": "mm",
+  "scale": 70,
+  "dimensions": [
+    69.9658203,
+    70,
+    19.4482422
+  ],
+  "dimensionsMM": [
+    69.9658203,
+    70,
+    19.4482422
+  ],
+  "signedVolumeMM3": 31981.0539,
+  "warnings": [],
+  "scope": "Topology only. No tests for self-intersection, clearance, wall thickness, support or printability."
+}

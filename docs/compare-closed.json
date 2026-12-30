@@ -1,0 +1,42 @@
+{
+  "source": {
+    "file": "original.stl",
+    "triangles": 31234,
+    "area": 2.243978200838094,
+    "extents": [
+      0.99951171875,
+      1.0,
+      0.27783203125
+    ],
+    "watertight": true,
+    "consistent_winding": true
+  },
+  "candidates": [
+    {
+      "file": "reduced.stl",
+      "triangles": 4590,
+      "area": 2.261154975420144,
+      "extents": [
+        0.99951171875,
+        0.99951171875,
+        0.28173828125
+      ],
+      "watertight": false,
+      "consistent_winding": true,
+      "area_delta_pct": 0.76546,
+      "bounds_delta_pct": 0.39062,
+      "reduction_pct": 85.30448,
+      "issues": [
+        "open_or_inconsistent"
+      ],
+      "passed": false
+    }
+  ],
+  "limits": {
+    "max_area_pct": 3.0,
+    "max_extent_pct": 1.5,
+    "triangle_limit": null,
+    "require_closed": true
+  },
+  "choice": null
+}

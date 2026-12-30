@@ -1,0 +1,43 @@
+{
+  "demo": false,
+  "ok": false,
+  "bytes": 3649460,
+  "primitives": 1,
+  "triangles": 19548,
+  "images": 1,
+  "materials": [
+    {
+      "index": 0,
+      "used": true,
+      "maps": {
+        "baseColor": true,
+        "normal": false,
+        "metallicRoughness": false,
+        "occlusion": false,
+        "emissive": false
+      },
+      "missing": [
+        "normal",
+        "metallicRoughness"
+      ]
+    }
+  ],
+  "defaultMaterialUsed": false,
+  "requirePbr": true,
+  "decoders": [
+    "MeshoptDecoder"
+  ],
+  "problems": [
+    {
+      "code": "map-required",
+      "path": "materials[0].normal",
+      "severity": "error"
+    },
+    {
+      "code": "map-required",
+      "path": "materials[0].metallicRoughness",
+      "severity": "error"
+    }
+  ],
+  "totalIssues": 2
+}
