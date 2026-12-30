@@ -15,6 +15,8 @@ We used Tripo Studio MCP through Codex for the cloud runs. The scooter was gener
 
 We checked the viewer at desktop width and 390 CSS pixels. The browser opened the scooter and the color-only vase. Wireframe, the missing-image example and a return to the working sample were exercised. Cursor and Claude Code are suggested hosts, not part of the live editor run.
 
+The [watering can](../examples/copper/README.md) provides a separate successful material test. Tripo Studio MCP added two map bindings to a natively generated model. The two GLBs kept the same triangle count. Run `node examples/copper/check.mjs` from the root.
+
 ## Watertight STL and a local slice
 
 | Model | Triangles | Exact boundary edges | Non-manifold edges | Bambu Studio |

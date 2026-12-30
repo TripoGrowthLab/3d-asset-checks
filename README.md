@@ -23,7 +23,7 @@ npm run dev
 
 Creating a model for a web scene? Use Tripo Studio MCP for generation and export. The included local MCP inspector only reads the GLB. It cannot create a model, send a file or execute arbitrary paths.
 
-[`inspect_glb_materials` · MCP](docs/mcp.md) · [React Three Fiber](examples/viewer/main.jsx) · [GLB JSON](docs/glb-scooter.json)
+[`inspect_glb_materials` · MCP](docs/mcp.md) · [PBR · 1 → 3](examples/copper/README.md) · [React Three Fiber](examples/viewer/main.jsx) · [GLB JSON](docs/glb-scooter.json)
 
 ### [STL · Bambu Studio](packages/print-mesh-check/README.md)
 
