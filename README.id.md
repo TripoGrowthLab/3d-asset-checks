@@ -47,6 +47,10 @@ python -m pip install ./python
 tripo-mesh-compare examples/printing/original.stl examples/printing/reduced.stl
 ```
 
+Periksa siluet dari tiga arah. Pada resolusi 512 dan 768 piksel, tingkat tumpang tindih minimum model ringan di bawah 99%.
+
+`--min-silhouette-iou .99 --resolution 512` · [98.18% ✗ · JSON](docs/silhouette.json)
+
 **`--require-closed`**　·　[JSON](docs/compare.json)　·　[CSV](docs/compare.csv)
 
 ## Buat model sendiri

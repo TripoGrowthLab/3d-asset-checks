@@ -47,6 +47,10 @@ python -m pip install ./python
 tripo-mesh-compare examples/printing/original.stl examples/printing/reduced.stl
 ```
 
+Compare as silhuetas em três direções. Em 512 e 768 pixels, a sobreposição mínima da versão leve fica abaixo de 99%.
+
+`--min-silhouette-iou .99 --resolution 512` · [98.18% ✗ · JSON](docs/silhouette.json)
+
 **`--require-closed`**　·　[JSON](docs/compare.json)　·　[CSV](docs/compare.csv)
 
 ## Criar seu próprio modelo

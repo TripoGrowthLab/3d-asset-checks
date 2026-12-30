@@ -47,6 +47,10 @@ python -m pip install ./python
 tripo-mesh-compare examples/printing/original.stl examples/printing/reduced.stl
 ```
 
+3 方向の輪郭を確認します。512 と 768 ピクセルのどちらでも、軽量版の最小重なり率は 99% 未満です。
+
+`--min-silhouette-iou .99 --resolution 512` · [98.18% ✗ · JSON](docs/silhouette.json)
+
 **`--require-closed`**　·　[JSON](docs/compare.json)　·　[CSV](docs/compare.csv)
 
 ## 新しいモデルを作る

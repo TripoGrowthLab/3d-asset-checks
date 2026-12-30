@@ -47,6 +47,10 @@ python -m pip install ./python
 tripo-mesh-compare examples/printing/original.stl examples/printing/reduced.stl
 ```
 
+ตรวจสอบเงาร่างจากสามทิศทาง ที่ความละเอียด 512 และ 768 พิกเซล แบบจำลองที่เบากว่ามีอัตราการซ้อนทับต่ำสุดไม่ถึง 99%
+
+`--min-silhouette-iou .99 --resolution 512` · [98.18% ✗ · JSON](docs/silhouette.json)
+
 **`--require-closed`**　·　[JSON](docs/compare.json)　·　[CSV](docs/compare.csv)
 
 ## สร้างโมเดลของคุณเอง

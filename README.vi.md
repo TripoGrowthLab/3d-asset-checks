@@ -47,6 +47,10 @@ python -m pip install ./python
 tripo-mesh-compare examples/printing/original.stl examples/printing/reduced.stl
 ```
 
+So sánh hình chiếu từ ba hướng. Ở cả 512 và 768 pixel, tỷ lệ trùng khớp thấp nhất của mẫu nhẹ hơn đều dưới 99%.
+
+`--min-silhouette-iou .99 --resolution 512` · [98.18% ✗ · JSON](docs/silhouette.json)
+
 **`--require-closed`**　·　[JSON](docs/compare.json)　·　[CSV](docs/compare.csv)
 
 ## Tạo mô hình của bạn
