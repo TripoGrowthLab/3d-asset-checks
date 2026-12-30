@@ -23,7 +23,7 @@ npm run dev
 
 在 Cursor 里用 Tripo Studio MCP 生成并导出 GLB 后，再用下方的本地检查服务确认贴图。后者只读一个指定文件，不生成模型。
 
-[`inspect_glb_materials` · MCP](docs/mcp.md) · [React Three Fiber](examples/viewer/main.jsx) · [GLB JSON](docs/glb-scooter.json)
+[`inspect_glb_materials` · MCP](docs/mcp.md) · [PBR · 1 → 3](examples/copper/README.md) · [React Three Fiber](examples/viewer/main.jsx) · [GLB JSON](docs/glb-scooter.json)
 
 ### [STL · Bambu Studio](packages/print-mesh-check/README.md)
 

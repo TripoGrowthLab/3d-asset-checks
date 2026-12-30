@@ -1,0 +1,29 @@
+{
+  "demo": false,
+  "ok": true,
+  "bytes": 5326380,
+  "primitives": 1,
+  "triangles": 8572,
+  "images": 3,
+  "materials": [
+    {
+      "index": 0,
+      "used": true,
+      "maps": {
+        "baseColor": true,
+        "normal": true,
+        "metallicRoughness": true,
+        "occlusion": false,
+        "emissive": false
+      },
+      "missing": []
+    }
+  ],
+  "defaultMaterialUsed": false,
+  "requirePbr": true,
+  "decoders": [
+    "MeshoptDecoder"
+  ],
+  "problems": [],
+  "totalIssues": 0
+}

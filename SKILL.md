@@ -12,6 +12,8 @@ Ask where the file will be used, which file is approved for inspection and which
 - Printing → run `node packages/print-mesh-check/bin/cli.js model.stl`. Confirm units and scale. A pass covers the reported topology checks only. Stop before sending anything to a printer.
 - Comparing reductions → use the [Python package](python/README.md) in a new environment. Agree on the allowed area and bounds changes. A candidate can be lighter yet unsuitable for the intended use.
 
+For a local before-and-after PBR test, run `node examples/copper/check.mjs`. Read [the measured cloud workflow](examples/copper/README.md) before requesting new generation. Keep the color-only export if the PBR request fails.
+
 ## Optional cloud step
 
 To generate another asset, check the agent's tools first. If the user wants a new Tripo connection and it is missing, offer the following setup request.

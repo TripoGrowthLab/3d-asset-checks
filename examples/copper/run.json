@@ -1,0 +1,24 @@
+[
+  {
+    "task_type": "text_to_model",
+    "model_version": "v3.5-20261108",
+    "status": "success",
+    "create_time": "2026-12-30T20:25:39.823Z",
+    "finish_time": "2026-12-30T20:26:48.649Z",
+    "tool": "tripo_text_to_model",
+    "prompt_text": "An isolated garden watering can with a round hammered copper body, gently curved wooden handle, slender long spout and a wide round perforated brass rose. A few small dark patina details, stylized clean game asset. One connected object, no plant, no ground, no lettering or branding.",
+    "family": "hd",
+    "texture": true,
+    "pbr": false,
+    "texture_quality": "standard",
+    "face_limit": 8600
+  },
+  {
+    "task_type": "pbr",
+    "model_version": "S-v1.0-20261209",
+    "status": "success",
+    "create_time": "2026-12-30T20:26:55.73Z",
+    "finish_time": "2026-12-30T20:27:35.771Z",
+    "tool": "tripo_generate_pbr"
+  }
+]

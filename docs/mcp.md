@@ -23,6 +23,8 @@ Restart after changing the file. List tools. Ask the client to call `inspect_glb
 
 Connect [Tripo Studio MCP](https://github.com/Tripo-Developer/Tripo-Studio-MCP) separately. A prompt to generate the example would request an isolated pistachio retro scooter with an orange seat and PBR textures. Ask for a credit estimate and approve the job first. Confirm completion and export the GLB. The local inspector does not call Studio. For our [measured example](results.md), PBR at generation succeeded. Separate PBR conversion on the reference-textured models did not.
 
+For a full before-and-after example, inspect [both watering cans](../examples/copper/README.md). The standalone cloud PBR step succeeded on this generated object. A separate reference-texture workflow failed at the PBR step.
+
 ## Possible fixes
 
 | Finding | Action |
