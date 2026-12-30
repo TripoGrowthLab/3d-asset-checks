@@ -47,6 +47,10 @@ python -m pip install ./python
 tripo-mesh-compare examples/printing/original.stl examples/printing/reduced.stl
 ```
 
+Сравните силуэты в трёх проекциях. При разрешениях 512 и 768 пикселей минимальное совпадение для облегчённой модели ниже 99 %.
+
+`--min-silhouette-iou .99 --resolution 512` · [98.18% ✗ · JSON](docs/silhouette.json)
+
 **`--require-closed`**　·　[JSON](docs/compare.json)　·　[CSV](docs/compare.csv)
 
 ## Как создать свою модель

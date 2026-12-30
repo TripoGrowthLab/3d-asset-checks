@@ -47,6 +47,10 @@ python -m pip install ./python
 tripo-mesh-compare examples/printing/original.stl examples/printing/reduced.stl
 ```
 
+Prüfe die Silhouetten aus drei Richtungen. Bei 512 und 768 Pixeln liegt die kleinste Überlappung der leichteren Version unter 99 %.
+
+`--min-silhouette-iou .99 --resolution 512` · [98.18% ✗ · JSON](docs/silhouette.json)
+
 **`--require-closed`**　·　[JSON](docs/compare.json)　·　[CSV](docs/compare.csv)
 
 ## Eigenes Modell erstellen

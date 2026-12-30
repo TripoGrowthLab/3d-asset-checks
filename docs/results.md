@@ -34,6 +34,10 @@ A first local slice warned about a floating cantilever. The final check used the
 
 The reduced flange loses 85.30% of its triangles and gains 0.765% surface area. Its maximum dimensional error relative to the original longest dimension is 0.391%. The default geometry thresholds allow it. Adding `--require-closed` rejects it. [Geometry report](compare.json) · [Closed-mesh report](compare-closed.json)
 
+### Does the reduced flange keep its outline?
+
+Run `tripo-mesh-compare examples/printing/original.stl examples/printing/reduced.stl --min-silhouette-iou .99 --resolution 512`. The 4,590-triangle candidate fails with exit 1. Its weakest view scores 98.18%. On this thin part, the lowest score is 99.18% at 256 pixels and 98.50% at 768 pixels. [All three grids](silhouette.json) use the same files. Check more than one grid before accepting a result close to the cutoff.
+
 ## Repeat tests
 
 Run `npm ci` and `npm test` inside each package directory. The GLB suite includes real MCP SDK stdio handshakes. For Python, install `./python` into a new environment, then run `python -m unittest discover -s python/tests -v` from the repository root. See the [setup guide](../README.md) for the viewer and [MCP configuration](mcp.md) for the local server.
