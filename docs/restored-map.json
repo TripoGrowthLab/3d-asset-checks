@@ -1,0 +1,66 @@
+{
+  "before": {
+    "ok": false,
+    "bytes": 518940,
+    "primitives": 1,
+    "triangles": 6738,
+    "images": 3,
+    "materials": [
+      {
+        "index": 0,
+        "used": true,
+        "maps": {
+          "baseColor": true,
+          "normal": false,
+          "metallicRoughness": true,
+          "occlusion": false,
+          "emissive": false
+        },
+        "missing": [
+          "normal"
+        ]
+      }
+    ],
+    "defaultMaterialUsed": false,
+    "requirePbr": true,
+    "decoders": [
+      "MeshoptDecoder"
+    ],
+    "problems": [
+      {
+        "code": "map-required",
+        "path": "materials[0].normal",
+        "severity": "error"
+      }
+    ],
+    "totalIssues": 1
+  },
+  "after": {
+    "ok": true,
+    "bytes": 518968,
+    "primitives": 1,
+    "triangles": 6738,
+    "images": 3,
+    "materials": [
+      {
+        "index": 0,
+        "used": true,
+        "maps": {
+          "baseColor": true,
+          "normal": true,
+          "metallicRoughness": true,
+          "occlusion": false,
+          "emissive": false
+        },
+        "missing": []
+      }
+    ],
+    "defaultMaterialUsed": false,
+    "requirePbr": true,
+    "decoders": [
+      "MeshoptDecoder"
+    ],
+    "problems": [],
+    "totalIssues": 0
+  }
+}

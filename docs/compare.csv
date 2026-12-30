@@ -1,0 +1,2 @@
+file,triangles,reduction_pct,area_delta_pct,bounds_delta_pct,watertight,consistent_winding,passed,issues
+reduced.stl,4590,85.30448,0.76546,0.39062,False,True,True,

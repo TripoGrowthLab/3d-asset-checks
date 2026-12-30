@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tripo-mesh-compare"
+version = "1.0.0"
+description = "Rank GLB and STL reductions by measured triangle count, area and bounds drift with optional watertightness checks."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26,<3", "trimesh>=4.7,<6"]
+authors = [{name = "Tripo Growth Lab"}]
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["glb", "mesh", "stl", "reduction", "geometry"]
+
+[project.scripts]
+tripo-mesh-compare = "tripo_mesh_compare:main"
+
+[project.urls]
+Source = "https://github.com/TripoGrowthLab/3d-asset-checks/tree/main/python"
+Issues = "https://github.com/TripoGrowthLab/3d-asset-checks/issues"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["tripo_mesh_compare"]

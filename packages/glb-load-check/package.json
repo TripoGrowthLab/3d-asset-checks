@@ -1,0 +1,52 @@
+{
+  "name": "@tripo-growth-lab/glb-load-check",
+  "version": "1.0.0",
+  "description": "Diagnose self-contained GLB assets before loading them in Three.js or React Three Fiber. Includes a local, single-file MCP material inspector.",
+  "keywords": [
+    "gltf",
+    "glb",
+    "three",
+    "r3f",
+    "pbr",
+    "mcp",
+    "validator"
+  ],
+  "license": "MIT",
+  "author": "Tripo Growth Lab",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": "./src/index.js",
+  "bin": {
+    "glb-load-check": "./bin/cli.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "LICENSE",
+    "README.md",
+    "i18n",
+    "fixtures"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TripoGrowthLab/3d-asset-checks.git",
+    "directory": "packages/glb-load-check"
+  },
+  "bugs": {
+    "url": "https://github.com/TripoGrowthLab/3d-asset-checks/issues"
+  },
+  "homepage": "https://github.com/TripoGrowthLab/3d-asset-checks/tree/main/packages/glb-load-check",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  }
+}

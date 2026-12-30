@@ -1,0 +1,95 @@
+{
+  "input": "flange-70mm.stl",
+  "sha256": "7b247c13733e340e5d1a981e14ea41734322eeb09c25f7450fe28bae977b0ff9",
+  "plate_count": 1,
+  "process_exit": 0,
+  "verified_gcode": [
+    "; total filament weight [g] : 21.34",
+    "; max_z_height: 19.40",
+    "; filament: 1",
+    "; curr_bed_type = Textured PEI Plate",
+    "; enable_support = 1",
+    "; filament_ids = GFA00",
+    "; filament_settings_id = \"Bambu PLA Basic @BBL A1\"",
+    "; filament_type = PLA",
+    "; layer_height = 0.2",
+    "; nozzle_diameter = 0.4",
+    "; printer_model = Bambu Lab A1",
+    "; support_type = normal(auto)",
+    "; total layer number: 107",
+    "total estimated time: 57m 34s",
+    "; FEATURE: Support"
+  ],
+  "layer_markers": 107,
+  "geometry": [
+    "[flange-70mm.stl]",
+    "size_x = 69.965820",
+    "size_y = 70.000000",
+    "size_z = 19.448242",
+    "min_x = 93.017090",
+    "min_y = 93.000000",
+    "min_z = 0.000000",
+    "max_x = 162.982910",
+    "max_y = 163.000000",
+    "max_z = 19.448242",
+    "number_of_facets = 31234",
+    "manifold = yes",
+    "number_of_parts =  1",
+    "volume = 31981.052734"
+  ],
+  "slicer_version": "BambuStudio 02.08.02.61",
+  "result": {
+    "error_string": "Success.",
+    "export_time": 0,
+    "layer_height": 0.20000000298023224,
+    "plate_index": 0,
+    "prepare_time": 52,
+    "return_code": 0,
+    "sliced_plates": [
+      {
+        "feature_type_times": {
+          "Bottom surface": 19.94890594482422,
+          "Bridge": 224.10032653808594,
+          "Custom": 367.2403259277344,
+          "Flush": 25.0,
+          "Gap infill": 28.096973419189453,
+          "Inner wall": 193.57383728027344,
+          "Internal solid infill": 266.61822509765625,
+          "Outer wall": 342.9089050292969,
+          "Overhang wall": 181.21646118164062,
+          "Sparse infill": 455.49432373046875,
+          "Support": 370.7222595214844,
+          "Support interface": 180.3859100341797,
+          "Support transition": 91.31702423095703,
+          "Top surface": 133.1461639404297,
+          "Travel": 591.8729248046875,
+          "Undefined": 574.8419799804688
+        },
+        "filament_change_times": 0,
+        "filaments": [
+          {
+            "filament_id": "GFA00",
+            "id": 1,
+            "main_used_g": 21.344331741333008,
+            "total_used_g": 21.344331741333008
+          }
+        ],
+        "generate_support_material_time": 554,
+        "id": 1,
+        "infill_time": 676,
+        "layer_filament_change": 0,
+        "main_predication": 3054.394287109375,
+        "make_perimeters_time": 225,
+        "obj_cached_cnt": 0,
+        "sliced_time": 1978,
+        "sliced_time_with_cache": 458,
+        "total_predication": 3454.603759765625,
+        "triangle_count": 31234,
+        "warning_message": ""
+      }
+    ],
+    "sparse_infill_density": 15.0,
+    "wall_loops": 2
+  },
+  "scope": "local slicing only"
+}
