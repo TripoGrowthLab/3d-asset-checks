@@ -1,5 +1,15 @@
 # Results from the included assets
 
+**English** · [简体中文](results.zh.md)
+
+**Which check should I run first?** Start with the job the asset has to do. The same file can pass a shape comparison and still fail the checks that matter to a slicer.
+
+| What went wrong | First check | Useful control |
+| --- | --- | --- |
+| The model opens but the surface looks flat | Inspect texture bindings with the [GLB checker](../packages/glb-load-check/README.md). | [Color and PBR exports](../examples/copper/README.md) share the same triangle count. |
+| A reduced part has the right dimensions but fails in the slicer | Count open and non-manifold edges with the [STL checker](../packages/print-mesh-check/README.md). | Compare the two [flange reports](compare-closed.json). |
+| The outline passes only at low resolution | Compare the weakest view at multiple grid sizes. | [256, 512 and 768 pixel runs](silhouette.json) cross the same 99% cutoff. |
+
 31 December 2026 UTC+8 · macOS · Node 24.20 · Python 3.12.14
 
 ## Three.js and PBR

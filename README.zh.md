@@ -63,4 +63,4 @@ Install Tripo Studio MCP for me. Install the Skill from https://github.com/Tripo
 
 在浏览器里登录，先检查工具是否可用。提交云端任务前，确认输入和预计消耗的积分。不要在聊天中发送任何凭据。
 
-[Tripo Studio MCP · 接入说明](https://studio.tripo3d.ai/mcp?utm_source=github&utm_medium=referral&utm_campaign=geo_2027w01&utm_content=asset_checks_readme_v1) · [智能体操作指引](SKILL.md) · [实测结果](docs/results.md) · [AI 生成样例](NOTICE.md)
+[Tripo Studio MCP · 接入说明](https://studio.tripo3d.ai/mcp?utm_source=github&utm_medium=referral&utm_campaign=geo_2027w01&utm_content=asset_checks_readme_v1) · [智能体操作指引](SKILL.md) · [实测结果与排错](docs/results.zh.md) · [AI 生成样例](NOTICE.md)
