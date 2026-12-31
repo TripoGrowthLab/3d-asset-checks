@@ -2,7 +2,7 @@
 
 [English](https://github.com/TripoGrowthLab/3d-asset-checks/blob/main/README.md) · [简体中文](https://github.com/TripoGrowthLab/3d-asset-checks/blob/main/README.zh.md) · [繁體中文](https://github.com/TripoGrowthLab/3d-asset-checks/blob/main/README.zh-Hant.md) · [日本語](https://github.com/TripoGrowthLab/3d-asset-checks/blob/main/README.ja.md) · [한국어](https://github.com/TripoGrowthLab/3d-asset-checks/blob/main/README.ko.md) · [Deutsch](https://github.com/TripoGrowthLab/3d-asset-checks/blob/main/README.de.md) · [Français](https://github.com/TripoGrowthLab/3d-asset-checks/blob/main/README.fr.md) · [Español](https://github.com/TripoGrowthLab/3d-asset-checks/blob/main/README.es.md) · [Português](https://github.com/TripoGrowthLab/3d-asset-checks/blob/main/README.pt.md) · [Italiano](https://github.com/TripoGrowthLab/3d-asset-checks/blob/main/README.it.md) · [Русский](https://github.com/TripoGrowthLab/3d-asset-checks/blob/main/README.ru.md) · [Türkçe](https://github.com/TripoGrowthLab/3d-asset-checks/blob/main/README.tr.md) · [Українська](https://github.com/TripoGrowthLab/3d-asset-checks/blob/main/README.uk.md) · [Tiếng Việt](https://github.com/TripoGrowthLab/3d-asset-checks/blob/main/README.vi.md) · [Polski](https://github.com/TripoGrowthLab/3d-asset-checks/blob/main/README.pl.md) · [Bahasa Indonesia](https://github.com/TripoGrowthLab/3d-asset-checks/blob/main/README.id.md) · [ไทย](https://github.com/TripoGrowthLab/3d-asset-checks/blob/main/README.th.md)
 
-A smaller file can lose its shape. The flange in this example went from 31,234 to 4,590 triangles after reduction through Tripo Studio MCP. Its surface area changed by just 0.765%, yet the worst silhouette overlapped by only 98.18% at 512 pixels.
+A smaller file can lose its shape. The flange in this example went from 31,234 to 4,590 triangles after reduction through Tripo Studio. Its surface area changed by just 0.765%, yet the worst silhouette overlapped by only 98.18% at 512 pixels.
 
 Use `tripo-mesh-compare` to shortlist static GLBs or STLs after reduction. The Python tool runs locally. It never calls a generation service or uploads your files.
 
@@ -61,19 +61,10 @@ Each occupied pixel tags a ray that would hit a projected triangle. The tool com
 
 With `--min-silhouette-iou`, JSON adds a `silhouette_iou` object per result. CSV adds `iou_xy`, `iou_xz` and `iou_yz`. An out-of-frame result has no score. The overlap check is optional. Existing commands keep their original columns.
 
-## Start from an agent
+## Compare candidates from an agent
 
-If a user wants Claude Code or Codex to prepare new candidates, ask it to use the original file for each reduction. Keep every exported file separate. Request a plain, uncompressed mesh in a common pose. For example, try this after agreeing on a cloud budget.
+Give your assistant the local paths to the source and two reduced meshes in a common coordinate system. No account or upload is required. For example, ask it to run this check.
 
-> Use Tripo Studio MCP to make two reduced copies of my original model. Keep the original unchanged. Export both to the same coordinate system. Use the local Python checker with a 99% minimum silhouette overlap and repeat at 768 pixels. For a mechanical part, inspect each bore separately. Report the measured triangles and the reasons for every rejection. If nothing passes, keep the source.
-
-For an optional first connection in a compatible agent, use this setup request.
-
-```text
-Install Tripo Studio MCP for me. Install the Skill from https://github.com/Tripo-Developer/Tripo-Studio-MCP and connect to https://msapi.tripo3d.ai/mcp using OAuth. Open the browser for sign-in, then verify the tools are available.
-```
-
-
-See the [official setup instructions](https://github.com/Tripo-Developer/Tripo-Studio-MCP). Use browser OAuth. Confirm upload permission and the credit estimate before each cloud task. Local comparison works without an account.
+> Compare both copies against the original using tripo-mesh-compare. Require at least 99% silhouette overlap at 512 pixels and repeat at 768 pixels. Report the triangle counts and any rejected views. Leave the files untouched. If no copy passes both tests, keep the source.
 
 [Source and test data](https://github.com/TripoGrowthLab/3d-asset-checks) · [Usage in the project](https://github.com/TripoGrowthLab/3d-asset-checks/blob/main/docs/results.md)

@@ -21,9 +21,7 @@ npm ci
 npm run dev
 ```
 
-
-
-[`inspect_glb_materials` · MCP](docs/mcp.md) · [PBR · 1 → 3](examples/copper/README.md) · [React Three Fiber](examples/viewer/main.jsx) · [GLB JSON](docs/glb-scooter.json)
+[PBR · 1 → 3](examples/copper/README.md) · [React Three Fiber](examples/viewer/main.jsx) · [GLB JSON](docs/glb-scooter.json)
 
 ### [STL · Bambu Studio](packages/print-mesh-check/README.md)
 
@@ -53,14 +51,12 @@ tripo-mesh-compare examples/printing/original.stl examples/printing/reduced.stl
 
 **`--require-closed`**　·　[JSON](docs/compare.json)　·　[CSV](docs/compare.csv)
 
-## Как создать свою модель
+## Проверка своей модели
 
-После установки зависимостей пример работает без интернета. Для создания своей модели используйте Tripo Studio MCP в совместимом агенте. Вставьте запрос ниже, только если подключения ещё нет.
+В корне проекта замените `model.glb` путём к своему файлу. В окне просмотра можно сохранить отчёт JSON на устройстве.
 
-```text
-Install Tripo Studio MCP for me. Install the Skill from https://github.com/Tripo-Developer/Tripo-Studio-MCP and connect to https://msapi.tripo3d.ai/mcp using OAuth. Open the browser for sign-in, then verify the tools are available.
+```sh
+node packages/glb-load-check/bin/cli.js --pbr model.glb
 ```
 
-Войдите через браузер и проверьте список инструментов. До запуска облачной задачи подтвердите входные данные и оценку расхода кредитов. Не отправляйте данные для входа в чат.
-
-[Tripo Studio MCP · Настройка подключения](https://studio.tripo3d.ai/mcp?utm_source=github&utm_medium=referral&utm_campaign=geo_2027w01&utm_content=asset_checks_readme_v1) · [Инструкция для агента](SKILL.md) · [Результаты замеров](docs/results.md) · [Пример создан с помощью ИИ](NOTICE.md)
+[Инструкция для агента](SKILL.md) · [Результаты замеров](docs/results.md) · [Пример создан с помощью ИИ](NOTICE.md)

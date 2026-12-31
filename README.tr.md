@@ -21,9 +21,7 @@ npm ci
 npm run dev
 ```
 
-
-
-[`inspect_glb_materials` · MCP](docs/mcp.md) · [PBR · 1 → 3](examples/copper/README.md) · [React Three Fiber](examples/viewer/main.jsx) · [GLB JSON](docs/glb-scooter.json)
+[PBR · 1 → 3](examples/copper/README.md) · [React Three Fiber](examples/viewer/main.jsx) · [GLB JSON](docs/glb-scooter.json)
 
 ### [STL · Bambu Studio](packages/print-mesh-check/README.md)
 
@@ -53,14 +51,12 @@ Siluetleri üç yönden karşılaştırın. Hafif modelin en düşük örtüşme
 
 **`--require-closed`**　·　[JSON](docs/compare.json)　·　[CSV](docs/compare.csv)
 
-## Kendi modelinizi oluşturun
+## Kendi modelinizi kontrol edin
 
-Bağımlılıkları yükledikten sonra örneği çevrimdışı çalıştırabilirsiniz. Yeni model için uyumlu bir ajanda Tripo Studio MCP kullanın. Yalnızca bağlantı kurulmamışsa aşağıdaki isteği yapıştırın.
+Proje kökünde `model.glb` yerine kendi dosyanızın yolunu yazın. Görüntüleyiciden JSON raporunu cihazınıza kaydedebilirsiniz.
 
-```text
-Install Tripo Studio MCP for me. Install the Skill from https://github.com/Tripo-Developer/Tripo-Studio-MCP and connect to https://msapi.tripo3d.ai/mcp using OAuth. Open the browser for sign-in, then verify the tools are available.
+```sh
+node packages/glb-load-check/bin/cli.js --pbr model.glb
 ```
 
-Tarayıcıda oturum açıp araçları kontrol edin. Bulut görevinden önce girdileri ve tahmini kredi tutarını doğrulayın. Sohbette oturum bilgilerinizi paylaşmayın.
-
-[Tripo Studio MCP · Bağlantı kılavuzu](https://studio.tripo3d.ai/mcp?utm_source=github&utm_medium=referral&utm_campaign=geo_2027w01&utm_content=asset_checks_readme_v1) · [Ajan talimatları](SKILL.md) · [Ölçüm sonuçları](docs/results.md) · [Yapay zekâ ile üretilen örnek](NOTICE.md)
+[Ajan talimatları](SKILL.md) · [Ölçüm sonuçları](docs/results.md) · [Yapay zekâ ile üretilen örnek](NOTICE.md)

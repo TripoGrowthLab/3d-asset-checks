@@ -21,9 +21,7 @@ npm ci
 npm run dev
 ```
 
-在 Cursor 里用 Tripo Studio MCP 生成并导出 GLB 后，再用下方的本地检查服务确认贴图。后者只读一个指定文件，不生成模型。
-
-[`inspect_glb_materials` · MCP](docs/mcp.md) · [PBR · 1 → 3](examples/copper/README.md) · [React Three Fiber](examples/viewer/main.jsx) · [GLB JSON](docs/glb-scooter.json)
+[PBR · 1 → 3](examples/copper/README.md) · [React Three Fiber](examples/viewer/main.jsx) · [GLB JSON](docs/glb-scooter.json)
 
 ### [STL · Bambu Studio](packages/print-mesh-check/README.md)
 
@@ -53,14 +51,12 @@ tripo-mesh-compare examples/printing/original.stl examples/printing/reduced.stl
 
 **`--require-closed`**　·　[JSON](docs/compare.json)　·　[CSV](docs/compare.csv)
 
-## 换成自己的模型
+## 检查自己的模型
 
-装好依赖后可以离线运行样例。想自己生成时，在兼容的智能体中使用 Tripo Studio MCP。尚未连接时，复制下面的安装指令。
+在仓库根目录运行，把 `model.glb` 换成自己的文件路径。预览器可以把检查结果保存为本地 JSON 文件。
 
-```text
-Install Tripo Studio MCP for me. Install the Skill from https://github.com/Tripo-Developer/Tripo-Studio-MCP and connect to https://msapi.tripo3d.ai/mcp using OAuth. Open the browser for sign-in, then verify the tools are available.
+```sh
+node packages/glb-load-check/bin/cli.js --pbr model.glb
 ```
 
-在浏览器里登录，先检查工具是否可用。提交云端任务前，确认输入和预计消耗的积分。不要在聊天中发送任何凭据。
-
-[Tripo Studio MCP · 接入说明](https://studio.tripo3d.ai/mcp?utm_source=github&utm_medium=referral&utm_campaign=geo_2027w01&utm_content=asset_checks_readme_v1) · [智能体操作指引](SKILL.md) · [实测结果与排错](docs/results.zh.md) · [AI 生成样例](NOTICE.md)
+[智能体操作指引](SKILL.md) · [实测结果与排错](docs/results.zh.md) · [AI 生成样例](NOTICE.md)

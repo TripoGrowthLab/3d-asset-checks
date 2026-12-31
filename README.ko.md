@@ -21,9 +21,7 @@ npm ci
 npm run dev
 ```
 
-
-
-[`inspect_glb_materials` · MCP](docs/mcp.md) · [PBR · 1 → 3](examples/copper/README.md) · [React Three Fiber](examples/viewer/main.jsx) · [GLB JSON](docs/glb-scooter.json)
+[PBR · 1 → 3](examples/copper/README.md) · [React Three Fiber](examples/viewer/main.jsx) · [GLB JSON](docs/glb-scooter.json)
 
 ### [STL · Bambu Studio](packages/print-mesh-check/README.md)
 
@@ -53,14 +51,12 @@ tripo-mesh-compare examples/printing/original.stl examples/printing/reduced.stl
 
 **`--require-closed`**　·　[JSON](docs/compare.json)　·　[CSV](docs/compare.csv)
 
-## 내 모델 만들기
+## 내 모델 검사하기
 
-필요한 도구를 설치하면 예제는 오프라인으로 실행됩니다. 새 모델을 만들 때는 호환되는 에이전트에서 Tripo Studio MCP를 사용하세요. 아직 연결하지 않았다면 아래 요청을 붙여넣으세요.
+프로젝트 루트에서 `model.glb`를 실제 파일 경로로 바꿔 실행하세요. 뷰어에서 JSON 보고서를 기기에 저장할 수 있습니다.
 
-```text
-Install Tripo Studio MCP for me. Install the Skill from https://github.com/Tripo-Developer/Tripo-Studio-MCP and connect to https://msapi.tripo3d.ai/mcp using OAuth. Open the browser for sign-in, then verify the tools are available.
+```sh
+node packages/glb-load-check/bin/cli.js --pbr model.glb
 ```
 
-브라우저에서 로그인하고 도구 목록부터 확인하세요. 클라우드 작업 전에는 입력과 예상 크레딧을 확인하세요. 채팅에 인증 정보를 올리지 마세요.
-
-[Tripo Studio MCP · 연결 가이드](https://studio.tripo3d.ai/mcp?utm_source=github&utm_medium=referral&utm_campaign=geo_2027w01&utm_content=asset_checks_readme_v1) · [에이전트 지침](SKILL.md) · [측정 결과](docs/results.md) · [AI 생성 예제](NOTICE.md)
+[에이전트 지침](SKILL.md) · [측정 결과](docs/results.md) · [AI 생성 예제](NOTICE.md)

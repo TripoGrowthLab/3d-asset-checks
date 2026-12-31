@@ -21,9 +21,7 @@ npm ci
 npm run dev
 ```
 
-
-
-[`inspect_glb_materials` · MCP](docs/mcp.md) · [PBR · 1 → 3](examples/copper/README.md) · [React Three Fiber](examples/viewer/main.jsx) · [GLB JSON](docs/glb-scooter.json)
+[PBR · 1 → 3](examples/copper/README.md) · [React Three Fiber](examples/viewer/main.jsx) · [GLB JSON](docs/glb-scooter.json)
 
 ### [STL · Bambu Studio](packages/print-mesh-check/README.md)
 
@@ -53,14 +51,12 @@ Prüfe die Silhouetten aus drei Richtungen. Bei 512 und 768 Pixeln liegt die kle
 
 **`--require-closed`**　·　[JSON](docs/compare.json)　·　[CSV](docs/compare.csv)
 
-## Eigenes Modell erstellen
+## Eigenes Modell prüfen
 
-Nach der Einrichtung läuft das Beispiel offline. Für ein eigenes Modell kannst du Tripo Studio MCP in einem kompatiblen Agenten nutzen. Kopiere die folgende Anfrage nur, wenn die Verbindung noch fehlt.
+Im Projektstamm `model.glb` durch den Pfad zur eigenen Datei ersetzen. Im Viewer lässt sich der Bericht lokal als JSON speichern.
 
-```text
-Install Tripo Studio MCP for me. Install the Skill from https://github.com/Tripo-Developer/Tripo-Studio-MCP and connect to https://msapi.tripo3d.ai/mcp using OAuth. Open the browser for sign-in, then verify the tools are available.
+```sh
+node packages/glb-load-check/bin/cli.js --pbr model.glb
 ```
 
-Melde dich im Browser an und prüfe die Werkzeuge. Bestätige Eingaben und geschätzte Credits vor dem Start eines Cloud-Auftrags. Teile keine Zugangsdaten im Chat.
-
-[Tripo Studio MCP · Einrichtung](https://studio.tripo3d.ai/mcp?utm_source=github&utm_medium=referral&utm_campaign=geo_2027w01&utm_content=asset_checks_readme_v1) · [Anleitung für den Agenten](SKILL.md) · [Messwerte](docs/results.md) · [KI-generiertes Beispiel](NOTICE.md)
+[Anleitung für den Agenten](SKILL.md) · [Messwerte](docs/results.md) · [KI-generiertes Beispiel](NOTICE.md)

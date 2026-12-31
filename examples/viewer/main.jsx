@@ -6,10 +6,11 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { Box, RefreshCw, FileUp, Check, AlertTriangle, RotateCcw, Scan, MousePointer2 } from 'lucide-react';
+import { Download, Box, RefreshCw, FileUp, Check, AlertTriangle, RotateCcw, Scan, MousePointer2 } from 'lucide-react';
 import { inspectGlb } from '../../packages/glb-load-check/src/index.js';
 import sample from '../../packages/glb-load-check/fixtures/scooter.glb?url';
 import missing from '../../packages/glb-load-check/fixtures/missing.glb?url';
+import { downloadReport } from './report.js';
 import './style.css';
 
 function Stage({ asset, reset, wire, ready }) {
@@ -100,7 +101,6 @@ async function loadModel(buffer) {
 }
 
 function App() {
-  const [copied, setCopied] = useState(false);
   const [report, setReport] = useState(null);
   const [asset, setAsset] = useState(null);
   const [label, setLabel] = useState('scooter.glb');
@@ -191,20 +191,11 @@ function App() {
         </div>
       </aside>
     </section>
-    <div className="connection">
-      <small>React Three Fiber &nbsp; / &nbsp; Tripo Studio MCP sample</small>
-      <details>
-        <summary>Create another model</summary>
-        <p>To connect a compatible agent, copy this setup request. Confirm credits separately before generating.</p>
-        <p className="prompt">Install Tripo Studio MCP for me. Install the Skill from https://github.com/Tripo-Developer/Tripo-Studio-MCP and connect to https://msapi.tripo3d.ai/mcp using OAuth. Open the browser for sign-in, then verify the tools are available.</p>
-        <div className="demos">
-          <button onClick={async () => {
-            try { await navigator.clipboard.writeText("Install Tripo Studio MCP for me. Install the Skill from https://github.com/Tripo-Developer/Tripo-Studio-MCP and connect to https://msapi.tripo3d.ai/mcp using OAuth. Open the browser for sign-in, then verify the tools are available."); setCopied(true); }
-            catch { window.getSelection()?.selectAllChildren(document.querySelector('.prompt')); }
-          }}>{copied ? 'Copied' : 'Copy setup request'}</button>
-          <a href="https://studio.tripo3d.ai/mcp?utm_source=github&utm_medium=referral&utm_campaign=geo_2027w01&utm_content=m21_viewer_guide_v1" target="_blank" rel="noreferrer">Setup guide ↗</a>
-        </div>
-      </details>
+    <div className="report">
+      <small>React Three Fiber &nbsp; / &nbsp; Checked locally</small>
+      <button disabled={!report} onClick={() => downloadReport(report)}>
+        <Download size={16} /> Save report (.json)
+      </button>
     </div>
   </main>;
 }

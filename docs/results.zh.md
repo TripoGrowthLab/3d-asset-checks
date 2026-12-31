@@ -37,4 +37,4 @@ STL 本身没有单位。`--scale 70` 只用于本次计算。仓库里的 [70 m
 
 同一减面法兰的最差视角，在 256、512、768 像素下的轮廓交并比分别为 99.18%、98.18%、98.50%。若阈值是 99%，只跑第一档会放过另外两档都没通过的结果。换分辨率复查，并对需要封闭网格的任务单独启用 `--require-closed`。
 
-[三档轮廓记录](silhouette.json) · [封闭性报告](compare-closed.json) · [MCP 本地材质检查](mcp.md) · [安装与操作](../README.zh.md)
+[三档轮廓记录](silhouette.json) · [封闭性报告](compare-closed.json) · [本地材质检查](../examples/copper/README.md) · [安装与操作](../README.zh.md)

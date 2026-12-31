@@ -50,4 +50,4 @@ Run `tripo-mesh-compare examples/printing/original.stl examples/printing/reduced
 
 ## Repeat tests
 
-Run `npm ci` and `npm test` inside each package directory. The GLB suite includes real MCP SDK stdio handshakes. For Python, install `./python` into a new environment, then run `python -m unittest discover -s python/tests -v` from the repository root. See the [setup guide](../README.md) for the viewer and [MCP configuration](mcp.md) for the local server.
+Run `npm ci` and `npm test` inside each package directory. The GLB suite compares the CLI output with the JavaScript API and checks invalid inputs. For Python, install `./python` into a new environment, then run `python -m unittest discover -s python/tests -v` from the repository root. See the [setup guide](../README.md) for the viewer and the [two GLB exports](../examples/copper/README.md) for a local comparison.

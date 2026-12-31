@@ -2,9 +2,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { resolve } from 'node:path';
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { triangle, missing } from './make-fixtures.js';
 import { inspectGlb } from '../src/index.js';
 
@@ -50,24 +47,25 @@ test('CLI distinguishes missing dependencies and invalid files', () => {
   assert.equal(run(['fixtures/missing.glb']).status, 1);
   assert.equal(run(['absent.glb']).status, 2);
 });
-for (const demo of [true, false]) {
-  test('stdio SDK round trip ' + (demo ? 'with demo' : 'with a fixed local file'), async () => {
-    const client = new Client({ name: 'preflight-test', version: '1.0.0' });
-    const args = [resolve('bin/cli.js'), '--mcp'];
-    if (!demo) args.push(resolve('fixtures/triangle.glb'));
-    try {
-      await client.connect(new StdioClientTransport({ command: process.execPath, args }));
-      const { tools } = await client.listTools();
-      assert.equal(tools.length, 1);
-      assert.equal(tools[0].name, 'inspect_glb_materials');
-      assert.deepEqual(Object.keys(tools[0].inputSchema.properties), ['requirePbr']);
-      const reply = await client.callTool({ name: 'inspect_glb_materials', arguments: {} });
-      const record = reply.structuredContent;
-      assert.equal(record.demo, demo);
-      assert.equal(record.ok, demo);
-      assert.deepEqual(JSON.parse(reply.content[0].text), record);
-      const plain = await client.callTool({ name: 'inspect_glb_materials', arguments: { requirePbr: false } });
-      assert.equal(plain.structuredContent.ok, true);
-    } finally { await client.close(); }
-  });
-}
+test('the CLI reports the same material gaps as the library for a user file', () => {
+  const file = 'fixtures/triangle.glb';
+  for (const strict of [false, true]) {
+    const result = spawnSync(process.execPath, ['bin/cli.js', file, ...(strict ? ['--pbr'] : [])],
+      { encoding: 'utf8', timeout: 3000 });
+    assert.equal(result.status, strict ? 1 : 0);
+    assert.equal(result.stderr, '');
+    assert.deepEqual(JSON.parse(result.stdout), {
+      demo: false, ...inspectGlb(readFileSync(file), { requirePbr: strict }),
+    });
+  }
+});
+test('invalid combinations exit without starting a session or silently using a sample', () => {
+  for (const args of [[], ['--pbr'], ['--demo', 'fixtures/triangle.glb'],
+    ['--unknown'], ['not-a-model.txt'], ['a.glb', 'b.glb']]) {
+    const result = spawnSync(process.execPath, ['bin/cli.js', ...args],
+      { encoding: 'utf8', timeout: 3000 });
+    assert.equal(result.status, 2);
+    assert.equal(result.stdout, '');
+    assert.ok(result.stderr.startsWith('glb-load-check:'));
+  }
+});

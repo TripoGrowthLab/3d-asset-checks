@@ -1,4 +1,4 @@
-# Can a 3D MCP server add PBR maps to a model with color only?
+# Which PBR maps are missing from this GLB?
 
 Tripo Studio MCP added normal and metallic-roughness maps to this generated watering can using `tripo_generate_pbr`. Both GLBs contain 8,572 triangles. The first has one image, the second has three. The local inspector verifies the bindings without sending the file to a service.
 
@@ -17,11 +17,16 @@ From the root of this repository with Node.js 20 or newer, run the script below.
 node examples/copper/check.mjs
 ```
 
-To check the same files in Claude Code or another MCP client, follow the [single-file inspector setup](../../docs/mcp.md). Start with the absolute path to `color.glb`, call `inspect_glb_materials` with `requirePbr=true`, then change the startup path to `pbr.glb` and restart. Expect `demo=false` both times.
+To see each report, run these two commands from the repository root. The color version exits with status 1 because two maps are missing. The PBR version exits with status 0.
 
-## Generate a new pair
+```sh
+node packages/glb-load-check/bin/cli.js --pbr examples/copper/color.glb
+node packages/glb-load-check/bin/cli.js --pbr examples/copper/pbr.glb
+```
 
-Connect [Tripo Studio MCP](https://github.com/Tripo-Developer/Tripo-Studio-MCP) in a supported client. Verify tools, file permissions and estimated charges before starting. This run used the Codex host. Use [the prompt and recorded options](run.json) as a starting point and check the live schema.
+## How the two exports were made
+
+The cloud steps ran separately in Codex. The local check needs neither an account nor a network connection. See [the prompt and recorded options](run.json).
 
 1. We used `tripo_text_to_model` with textures on and PBR off. We polled `tripo_get_model_task`, then exported the first model using `tripo_export_model` and `tripo_get_model_export`.
 2. We supplied the generated model ID to `tripo_generate_pbr`, waited for success and exported the new model separately. Use a distinct stable idempotency key for each write and keep all IDs and signed links private.
@@ -33,6 +38,6 @@ We also attempted the separate PBR step on a leather case and a vase after textu
 
 ## 中文实测
 
-Tripo Studio MCP 给一把已有基础色的铜壶补出了法线和金属度粗糙度贴图，前后都是 8,572 个三角面。先在仓库根目录运行上方命令，观察贴图从 1 张变为 3 张。需要在 Claude Code 中检查时，按[接入指引](../../docs/mcp.md)分别指定两个文件，换文件后重启检查器。
+Tripo Studio MCP 给一把已有基础色的铜壶补出了法线和金属度粗糙度贴图，前后都是 8,572 个三角面。先在仓库根目录运行上方命令，观察贴图从 1 张变为 3 张。只读检查在本地完成。分别运行上方两条命令，第一份缺两种贴图，第二份通过。
 
 这次成功的是直接生成的铜壶。先上传白模、再按参考图上色的皮箱和花瓶，在补 PBR 这一步失败，返回结果没有说明原因。请保留基础色版本，先检查导出的贴图，再决定是否继续消耗积分。

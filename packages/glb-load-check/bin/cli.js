@@ -4,20 +4,18 @@ import { parseArgs } from 'node:util';
 import { inspectGlb } from '../src/index.js';
 
 const help = 'glb-load-check [--pbr] FILE.glb\n' +
-  'glb-load-check --mcp [FILE.glb]\n' +
   'glb-load-check --demo [--pbr]\n\n' +
-  'Read a single self-contained GLB. No uploads or URI resolution. Max file size 128 MiB.\n' +
-  'The MCP server uses a bundled demo if no file is specified. Restart to inspect another file.';
+  'Read a single self-contained GLB. No uploads or URI resolution. Max file size 128 MiB.';
 
 async function main() {
   const { values, positionals } = parseArgs({
     options: { help: { type: 'boolean', short: 'h' }, pbr: { type: 'boolean' },
-      mcp: { type: 'boolean' }, demo: { type: 'boolean' } },
+      demo: { type: 'boolean' } },
     allowPositionals: true,
   });
   if (values.help) { console.log(help); return; }
   if (positionals.length > 1 || (values.demo && positionals.length) ||
-    (!positionals.length && !(values.demo || values.mcp)) || (values.mcp && values.pbr))
+    (!positionals.length && !values.demo))
     throw new Error(help);
   const demo = positionals.length === 0;
   if (!demo && !/\.glb$/i.test(positionals[0])) throw new Error('Expected one .glb file');
@@ -34,14 +32,9 @@ async function main() {
       at += bytesRead;
     }
   } finally { await file.close(); }
-  if (!values.mcp) {
-    const report = inspectGlb(bytes, { requirePbr: !!values.pbr });
-    console.log(JSON.stringify({ demo, ...report }, null, 2));
-    if (!report.ok) process.exitCode = 1;
-    return;
-  }
-  const { serve } = await import('../src/mcp.js');
-  await serve(bytes, demo);
+  const report = inspectGlb(bytes, { requirePbr: !!values.pbr });
+  console.log(JSON.stringify({ demo, ...report }, null, 2));
+  if (!report.ok) process.exitCode = 1;
 }
 
 main().catch(e => {

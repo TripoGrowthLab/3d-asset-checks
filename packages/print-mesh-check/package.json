@@ -1,6 +1,6 @@
 {
   "name": "@tripo-growth-lab/print-mesh-check",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Check binary and ASCII STL files for open boundaries, duplicate faces, non-manifold edges, bad winding and point contacts before slicing.",
   "keywords": [
     "stl",
